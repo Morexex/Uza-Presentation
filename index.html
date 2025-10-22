@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UzaPoint: The AI-Powered OS for African SMEs</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Inter font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Load Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" xintegrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <style>
+        /* Custom styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            /* Define theme colors as CSS variables */
+            --uz-teal: #1ee3cf;
+            --uz-charcoal: #4a535f;
+            --uz-charcoal-dark: #36454F;
+        }
+
+        /* Set Tailwind theme colors */
+        .bg-uz-teal { background-color: var(--uz-teal); }
+        .text-uz-teal { color: var(--uz-teal); }
+        .border-uz-teal { border-color: var(--uz-teal); }
+        
+        .bg-uz-charcoal { background-color: var(--uz-charcoal); }
+        .text-uz-charcoal { color: var(--uz-charcoal); }
+        .text-uz-charcoal-dark { color: var(--uz-charcoal-dark); }
+
+        /* Slide transition styles */
+        .slide {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.6s ease-in-out, transform 0.6s ease-in-out;
+            transform: scale(0.98) translateX(50px); /* Start scaled down and off-screen */
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1) translateX(0); /* Scale up to 1 and move to center */
+        }
+        
+        .slide.exiting {
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(0.98) translateX(-50px); /* Scale down and exit to the left */
+        }
+
+        /* Navigation dot styles */
+        .dot {
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .dot.active {
+            background-color: var(--uz-teal);
+            transform: scale(1.25);
+        }
+        
+        /* Animation for content fade-in */
+        .content-item {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+            transition-delay: var(--delay, 0.3s);
+        }
+
+        .slide.active .content-item {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Background gradient */
+        body {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+        }
+
+        /* Custom card hover effect */
+        .hover-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .hover-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+    </style>
+</head>
+<body class="text-uz-charcoal-dark overflow-hidden">
+
+    <!-- Main Presentation Container -->
+    <div class="relative w-screen h-screen flex flex-col">
+
+        <!-- Header -->
+        <header class="absolute top-0 left-0 w-full p-6 md:p-10 z-20">
+            <div class="container mx-auto flex justify-between items-center">
+                <!-- Logo -->
+                <img src="download (2).png" alt="UzaPoint Logo" class="h-8 md:h-10" onerror="this.alt='UzaPoint'; this.src='https://placehold.co/200x50/4a535f/ffffff?text=UZAPOINT';">
+                
+                <!-- Progress Bar -->
+                <div class="w-1/3 bg-gray-300 rounded-full h-2.5 overflow-hidden shadow-inner">
+                    <div id="progress-bar" class="bg-uz-teal h-2.5 rounded-full transition-all duration-500 ease-out" style="width: 20%;"></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Slide Container -->
+        <main id="slide-container" class="relative flex-1 w-full h-full overflow-hidden">
+
+            <!-- Slide 1: Introduction -->
+            <section id="slide-1" class="slide active flex items-center justify-center p-6 md:p-10">
+                <div class="container mx-auto grid grid-cols-1 md:grid-cols-5 gap-12 items-center max-w-7xl">
+                    <div class="flex flex-col justify-center md:col-span-3">
+                        <h1 class="content-item text-4xl md:text-6xl font-extrabold text-uz-charcoal-dark mb-5" style="--delay: 0.2s;">
+                            UzaPoint: From Paper to <span class="text-uz-teal">Predictive Power</span>
+                        </h1>
+                        <p class="content-item text-lg md:text-xl text-uz-charcoal mb-8" style="--delay: 0.3s;">
+                            Transforming how millions of African SMEs operate, grow, and thrive.
+                        </p>
+                        
+                        <div class="content-item p-6 bg-white rounded-xl shadow-lg border-l-4 border-uz-teal mb-6" style="--delay: 0.4s;">
+                            <h3 class="text-xl font-bold mb-2">The Core Problem We Solve</h3>
+                            <p class="text-uz-charcoal">
+                                Millions of African entrepreneurs face a data-blind crisis. They lack visibility, are stuck in manual processes, and are locked out of the formal financial system. This leads to hidden losses, stockouts, and stunted growth.
+                            </p>
+                        </div>
+                        
+                        <div class="flex flex-col sm:flex-row gap-6">
+                            <div class="content-item p-6 bg-white rounded-xl shadow-lg flex-1" style="--delay: 0.5s;">
+                                <h3 class="text-lg font-bold text-uz-teal mb-2">Our Mission (AI-Enhanced)</h3>
+                                <ul class="space-y-2 text-uz-charcoal">
+                                    <li class="flex items-start"><i class="fa-solid fa-microchip text-uz-teal mt-1 mr-2"></i><span>Turn manual processes into intelligent automation.</span></li>
+                                    <li class="flex items-start"><i class="fa-solid fa-chart-pie text-uz-teal mt-1 mr-2"></i><span>Transform records into predictive, actionable insights.</span></li>
+                                    <li class="flex items-start"><i class="fa-solid fa-shield-halved text-uz-teal mt-1 mr-2"></i><span>Enable intelligent financial inclusion.</span></li>
+                                </ul>
+                            </div>
+                            <div class="content-item p-6 bg-white rounded-xl shadow-lg flex-1" style="--delay: 0.6s;">
+                                <h3 class="text-lg font-bold text-uz-teal mb-2">Our Vision</h3>
+                                <p class="text-uz-charcoal text-3xl font-bold">
+                                    10M <span class="text-xl font-semibold">SMEs</span>
+                                </p>
+                                <p class="text-uz-charcoal text-3xl font-bold">
+                                    $10B <span class="text-xl font-semibold">Growth</span>
+                                </p>
+                                <p class="text-uz-charcoal font-medium mt-2">by 2050.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="md:col-span-2 content-item" style="--delay: 0.3s;">
+                        <img src="business.png" 
+                             alt="African entrepreneur using a tablet in their shop" 
+                             class="rounded-xl shadow-2xl w-full h-auto object-cover"
+                             onerror="this.src='https://placehold.co/600x700/4a535f/1ee3cf?text=African+SME%0AOwner+using%0AUzaPoint'">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 2: The Platform -->
+            <section id="slide-2" class="slide flex items-center justify-center p-6 md:p-10">
+                <div class="container mx-auto max-w-7xl text-center">
+                    <h1 class="content-item text-4xl md:text-5xl font-extrabold text-uz-charcoal-dark mb-4" style="--delay: 0.2s;">
+                        More Than a POS. It's Your <span class="text-uz-teal">Business Co-Pilot.</span>
+                    </h1>
+                    <p class="content-item text-lg md:text-xl text-uz-charcoal mb-12 max-w-3xl mx-auto" style="--delay: 0.3s;">
+                        UzaPoint is a complete, intelligent ecosystem. We’ve moved beyond simple record-keeping to provide predictive tools that drive growth.
+                    </p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 text-left">
+                        <!-- Card 1: Smart POS -->
+                        <div class="content-item bg-white p-6 rounded-xl shadow-lg hover-card" style="--delay: 0.4s;">
+                            <i class="fa-solid fa-cash-register text-4xl text-uz-teal mb-4"></i>
+                            <h3 class="text-xl font-bold text-uz-charcoal-dark mb-2">1. Smart POS & Operations</h3>
+                            <p class="text-uz-charcoal text-sm">The digital backbone for all sales, expenses, and bookkeeping. Our system digitizes every transaction, creating the clean data our AI needs to work.</p>
+                        </div>
+                        
+                        <!-- Card 2: AI Inventory -->
+                        <div class="content-item bg-white p-6 rounded-xl shadow-lg hover-card border-b-4 border-uz-teal" style="--delay: 0.5s;">
+                            <i class="fa-solid fa-boxes-stacked text-4xl text-uz-teal mb-4"></i>
+                            <h3 class="text-xl font-bold text-uz-charcoal-dark mb-2">2. AI-Powered Inventory</h3>
+                            <p class="text-uz-charcoal text-sm">Don't just track stock—predict it. Our AI analyzes sales, seasonality, and lead times to forecast demand, prevent stockouts, and provide smart reorder suggestions.</p>
+                        </div>
+
+                        <!-- Card 3: Financial Services -->
+                        <div class="content-item bg-white p-6 rounded-xl shadow-lg hover-card border-b-4 border-uz-teal" style="--delay: 0.6s;">
+                            <i class="fa-solid fa-chart-line text-4xl text-uz-teal mb-4"></i>
+                            <h3 class="text-xl font-bold text-uz-charcoal-dark mb-2">3. Intelligent Financial Services</h3>
+                            <p class="text-uz-charcoal text-sm">Our game-changer. We turn your data into a financial passport, generating a "UzaScore" for instant access to capital and insurance from partners.</p>
+                        </div>
+
+                        <!-- Card 4: AI CRM -->
+                        <div class="content-item bg-white p-6 rounded-xl shadow-lg hover-card border-b-4 border-uz-teal" style="--delay: 0.7s;">
+                            <i class="fa-solid fa-users-rays text-4xl text-uz-teal mb-4"></i>
+                            <h3 class="text-xl font-bold text-uz-charcoal-dark mb-2">4. AI-Driven Engagement</h3>
+                            <p class="text-uz-charcoal text-sm">Our AI-powered CRM auto-segments customers (e.g., "High Spenders," "At-Risk") and powers targeted campaigns to boost repeat business.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 3: How It Works -->
+            <section id="slide-3" class="slide flex items-center justify-center p-6 md:p-10">
+                <div class="container mx-auto max-w-7xl">
+                    <h1 class="content-item text-4xl md:text-5xl font-extrabold text-uz-charcoal-dark mb-12 text-center" style="--delay: 0.2s;">
+                        From Data to Decisions, <span class="text-uz-teal">Instantly.</span>
+                    </h1>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Column 1: Insights -->
+                        <div class="content-item p-6 bg-white rounded-xl shadow-lg hover-card" style="--delay: 0.4s;">
+                            <i class="fa-solid fa-lightbulb text-4xl text-uz-teal mb-4"></i>
+                            <h3 class="text-lg font-bold text-uz-teal mb-3">FOR THE OWNER WHO NEEDS INSIGHTS FAST</h3>
+                            <p class="text-sm text-uz-charcoal mb-4"><span class="font-semibold">Problem:</span> You're too busy to dig through complex dashboards.</p>
+                            <p class="text-sm text-uz-charcoal mb-4"><span class="font-semibold">Our AI Solution (Natural Language Reporting):</span> Simply ask your UzaPoint app:</p>
+                            <em class="text-sm text-uz-charcoal-dark block bg-gray-100 p-3 rounded-md shadow-inner">"What was my most profitable item last week?"</em>
+                            <p class="text-sm text-uz-charcoal mt-4"><span class="font-semibold">The Result:</span> An instant, simple answer to run your business from anywhere.</p>
+                        </div>
+
+                        <!-- Column 2: Stock -->
+                        <div class="content-item p-8 bg-uz-charcoal text-white rounded-xl shadow-lg hover-card" style="--delay: 0.5s;">
+                            <i class="fa-solid fa-warehouse text-4xl text-uz-teal mb-4"></i>
+                            <h3 class="text-lg font-bold text-uz-teal mb-3">FOR THE OWNER WHO NEEDS TO MANAGE STOCK</h3>
+                            <p class="text-sm text-gray-200 mb-4"><span class="font-semibold">Problem:</span> Running out of stock (lost sales) or having dead stock (tied-up cash).</p>
+                            <p class="text-sm text-gray-200 mb-4"><span class="font-semibold">Our AI Solution (Predictive Forecasting):</span> The system alerts you:</p>
+                            <em class="text-sm text-white block bg-gray-700 p-3 rounded-md shadow-inner">"Based on recent sales, you will likely sell out of [Product X] in 6 days. We recommend reordering 50 units now."</em>
+                            <p class="text-sm text-gray-200 mt-4"><span class="font-semibold">The Result:</span> Optimized inventory, reduced waste, and increased margins.</p>
+                        </div>
+                        
+                        <!-- Column 3: Growth -->
+                        <div class="content-item p-6 bg-white rounded-xl shadow-lg hover-card" style="--delay: 0.6s;">
+                            <i class="fa-solid fa-rocket text-4xl text-uz-teal mb-4"></i>
+                            <h3 class="text-lg font-bold text-uz-teal mb-3">FOR THE OWNER WHO NEEDS TO GROW</h3>
+                            <p class="text-sm text-uz-charcoal mb-4"><span class="font-semibold">Problem:</span> Banks won't provide a loan. No customer retention strategy.</p>
+                            <p class="text-sm text-uz-charcoal mb-4"><span class="font-semibold">Our AI Solution (Integrated Intelligence):</span> Your dashboard shows:</p>
+                            <em class="text-sm text-uz-charcoal-dark block bg-gray-100 p-3 rounded-md shadow-inner">"Congrats! Your UzaScore increased. You are pre-approved for a $500 loan. We also identified 35 lapsed customers..."</em>
+                            <p class="text-sm text-uz-charcoal mt-4"><span class="font-semibold">The Result:</span> Get capital to grow and simultaneously drive repeat sales.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 4: Traction -->
+            <section id="slide-4" class="slide flex items-center justify-center p-6 md:p-10">
+                <div class="container mx-auto max-w-7xl grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h1 class="content-item text-4xl md:text-5xl font-extrabold text-uz-charcoal-dark mb-8" style="--delay: 0.2s;">
+                            Trusted by Thousands, <span class="text-uz-teal">Built for Africa.</span>
+                        </h1>
+                        
+                        <!-- Impact Numbers -->
+                        <div class="grid grid-cols-3 gap-6 text-center mb-10">
+                            <div class="content-item p-4 bg-white rounded-xl shadow-lg" style="--delay: 0.3s;">
+                                <span class="text-4xl font-extrabold text-uz-teal">3,500+</span>
+                                <p class="text-uz-charcoal mt-1">SMEs Supported</p>
+                            </div>
+                            <div class="content-item p-4 bg-white rounded-xl shadow-lg" style="--delay: 0.4s;">
+                                <span class="text-4xl font-extrabold text-uz-teal">7+</span>
+                                <p class="text-uz-charcoal mt-1">Countries</p>
+                            </div>
+                            <div class="content-item p-4 bg-white rounded-xl shadow-lg" style="--delay: 0.5s;">
+                                <span class="text-4xl font-extrabold text-uz-teal">50+</span>
+                                <p class="text-uz-charcoal mt-1">Jobs Created</p>
+                            </div>
+                        </div>
+
+                        <!-- Industries -->
+                        <div class="content-item p-6 bg-white rounded-xl shadow-lg" style="--delay: 0.6s;">
+                            <h3 class="text-2xl font-bold text-uz-charcoal-dark mb-4">Industries We Power</h3>
+                            <p class="text-uz-charcoal mb-4">Our AI models are tailored for diverse sectors:</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-uz-teal/20 text-uz-charcoal-dark text-xs font-semibold px-3 py-1 rounded-full">Fashion</span>
+                                <span class="bg-uz-teal/20 text-uz-charcoal-dark text-xs font-semibold px-3 py-1 rounded-full">Liquor Stores</span>
+                                <span class="bg-uz-teal/20 text-uz-charcoal-dark text-xs font-semibold px-3 py-1 rounded-full">Supermarkets</span>
+                                <span class="bg-uz-teal/20 text-uz-charcoal-dark text-xs font-semibold px-3 py-1 rounded-full">Restaurants</span>
+                                <span class="bg-uz-teal/20 text-uz-charcoal-dark text-xs font-semibold px-3 py-1 rounded-full">Pharmacies</span>
+                                <span class="bg-uz-teal/20 text-uz-charcoal-dark text-xs font-semibold px-3 py-1 rounded-full">Hardware</span>
+                                <span class="bg-uz-teal/20 text-uz-charcoal-dark text-xs font-semibold px-3 py-1 rounded-full">Salons</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Testimonials & Recognition -->
+                    <div class="space-y-6">
+                        <div class="content-item p-6 bg-white rounded-xl shadow-lg border-l-4 border-uz-teal" style="--delay: 0.7s;">
+                            <em class="text-uz-charcoal text-lg">"I get to know what’s selling, what’s not, and where I’m losing money all in one place."</em>
+                            <p class="text-right font-semibold text-uz-charcoal-dark mt-2">- Liquor Store Owner</p>
+                        </div>
+                        <div class="content-item p-6 bg-white rounded-xl shadow-lg border-l-4 border-uz-teal" style="--delay: 0.8s;">
+                            <em class="text-uz-charcoal text-lg">"Even if I'm away from the shop, I can check how the business is doing right from my phone."</em>
+                            <p class="text-right font-semibold text-uz-charcoal-dark mt-2">- Hardware Owner</p>
+                        </div>
+                        
+                        <!-- Partners & Recognition -->
+                        <div class="content-item p-6 bg-white rounded-xl shadow-lg" style="--delay: 0.9s;">
+                            <h3 class="text-xl font-bold text-uz-charcoal-dark mb-4">Recognized & Partnered With</h3>
+                            <div class="flex flex-wrap items-center gap-6 mb-4">
+                                <img src="images.png" alt="Pezesha Logo" class="h-10" onerror="this.src='https://placehold.co/140x50/f0f0f0/4a535f?text=Pezesha'">
+                                <img src="m-tek.png" alt="M-Tek Logo" class="h-10" onerror="this.src='https://placehold.co/140x50/f0f0f0/4a535f?text=M-Tek'">
+                                <img src="download (3).png" alt="LipaLater Logo" class="h-10" onerror="this.src='https://placehold.co/140x50/f0f0f0/4a535f?text=LipaLater'">
+                                <img src="leta.jpeg" alt="Leta Logo" class="h-10" onerror="this.src='https://placehold.co/140x50/f0f0f0/4a535f?text=Leta'">
+                                <img src="digi.png" alt="DigiTax Logo" class="h-10" onerror="this.src='https://placehold.co/140x50/f0f0f0/4a535f?text=DigiTax'">
+                            </div>
+                            <ul class="list-none space-y-2">
+                                <li class="flex items-center text-uz-charcoal"><i class="fa-brands fa-google text-uz-teal mr-2"></i> Google Black Founders Fund (2023)</li>
+                                <li class="flex items-center text-uz-charcoal"><i class="fa-brands fa-google text-uz-teal mr-2"></i> Google for Startups Accelerator (2020)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 5: The Future -->
+            <section id="slide-5" class="slide flex items-center justify-center p-6 md:p-10">
+                <div class="container mx-auto max-w-7xl grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                    <div class="text-left">
+                        <h1 class="content-item text-4xl md:text-5xl font-extrabold text-uz-charcoal-dark mb-8" style="--delay: 0.2s;">
+                            Building the <span class="text-uz-teal">Self-Driving Business</span> for Africa.
+                        </h1>
+                        
+                        <!-- Roadmap -->
+                        <div class="content-item p-8 bg-white rounded-xl shadow-lg mb-8 hover-card" style="--delay: 0.4s;">
+                            <h3 class="text-xl font-bold text-uz-charcoal-dark mb-3">Our Immediate Roadmap</h3>
+                            <p class="text-uz-charcoal"><span class="font-semibold text-uz-teal">Q4 2025: AI-Powered Support:</span> Launching our 24/7, intelligent support bot on WhatsApp. This will resolve 80% of common queries instantly, freeing our 30+ account managers to act as high-value growth consultants.</p>
+                        </div>
+
+                        <!-- Future Goals -->
+                        <div class="grid grid-cols-2 gap-6 mb-12">
+                            <div class="content-item p-4 bg-white rounded-xl shadow-lg" style="--delay: 0.5s;">
+                                <h4 class="text-lg font-bold text-uz-teal">Product Vision</h4>
+                                <p class="text-uz-charcoal text-sm">Africa's largest and most intelligent ERP for SMEs.</p>
+                            </div>
+                            <div class="content-item p-4 bg-white rounded-xl shadow-lg" style="--delay: 0.6s;">
+                                <h4 class="text-lg font-bold text-uz-teal">Financial Vision</h4>
+                                <p class="text-uz-charcoal text-sm">$10M in annual AI-driven SME financing.</p>
+                            </div>
+                            <div class="content-item p-4 bg-white rounded-xl shadow-lg" style="--delay: 0.7s;">
+                                <h4 class="text-lg font-bold text-uz-teal">Market Vision</h4>
+                                <p class="text-uz-charcoal text-sm">Expand from 7 to 20+ African markets.</p>
+                            </div>
+                            <div class="content-item p-4 bg-white rounded-xl shadow-lg" style="--delay: 0.8s;">
+                                <h4 class="text-lg font-bold text-uz-teal">Scale Vision</h4>
+                                <p class="text-uz-charcoal text-sm">Grow from 3,500+ to 200,000 empowered SMEs.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Call to Action -->
+                        <div class="content-item" style="--delay: 0.9s;">
+                            <h2 class="text-2xl font-bold text-uz-charcoal-dark mb-4">Join Us.</h2>
+                            <a href="#" class="bg-uz-teal text-uz-charcoal-dark font-bold py-3 px-8 rounded-full text-lg hover:bg-opacity-80 transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105 transform">
+                                Book Your Free Demo Today
+                            </a>
+                            <p class="text-uz-charcoal mt-6">
+                                www.uzapoint.com  |  +254-705-404-512
+                            </p>
+                        </div>
+                    </div>
+                    <div class="content-item" style="--delay: 0.3s;">
+                        <img src="ai.png" 
+                             alt="AI data visualization dashboard" 
+                             class="rounded-xl shadow-2xl w-full h-auto object-cover"
+                             onerror="this.src='https://placehold.co/600x700/1ee3cf/36454F?text=Future+of+AI%0ASME+Banking'">
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Navigation -->
+        <footer class="absolute bottom-0 left-0 w-full p-6 md:p-10 z-20">
+            <div class="container mx-auto flex justify-between items-center max-w-7xl">
+                <!-- Navigation Dots -->
+                <div id="dots-container" class="flex space-x-2">
+                    <!-- Dots will be inserted here by JS -->
+                </div>
+
+                <!-- Navigation Buttons -->
+                <div class="flex space-x-3">
+                    <button id="prev-btn" class="bg-white text-uz-charcoal px-6 py-2 rounded-full shadow-md hover:bg-gray-100 hover:scale-105 transform transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+                        <i class="fa-solid fa-arrow-left mr-2"></i> Previous
+                    </button>
+                    <button id="next-btn" class="bg-uz-charcoal text-white px-6 py-2 rounded-full shadow-md hover:bg-uz-charcoal-dark hover:scale-105 transform transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+                        Next <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- STATE ---
+            let currentSlide = 1;
+            const slides = document.querySelectorAll('.slide');
+            const totalSlides = slides.length;
+
+            // --- SELECTORS ---
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const dotsContainer = document.getElementById('dots-container');
+            const progressBar = document.getElementById('progress-bar');
+            
+            let dots = [];
+
+            // --- FUNCTIONS ---
+
+            /**
+             * Initializes the presentation
+             */
+            function init() {
+                // Create navigation dots
+                for (let i = 1; i <= totalSlides; i++) {
+                    const dot = document.createElement('button');
+                    dot.classList.add('dot', 'w-3', 'h-3', 'bg-gray-400', 'rounded-full', 'focus:outline-none', 'shadow-md');
+                    dot.setAttribute('data-slide', i);
+                    dot.setAttribute('aria-label', `Go to slide ${i}`);
+                    dotsContainer.appendChild(dot);
+                    dots.push(dot);
+                }
+
+                // Add event listeners
+                prevBtn.addEventListener('click', showPrevSlide);
+                nextBtn.addEventListener('click', showNextSlide);
+                
+                dotsContainer.addEventListener('click', (e) => {
+                    if (e.target.matches('.dot')) {
+                        const slideToGo = parseInt(e.target.getAttribute('data-slide'));
+                        showSlide(slideToGo);
+                    }
+                });
+                
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'ArrowRight') {
+                        showNextSlide();
+                    } else if (e.key === 'ArrowLeft') {
+                        showPrevSlide();
+                    }
+                });
+
+                // Show the first slide
+                showSlide(1);
+            }
+
+            /**
+             * Shows the next slide
+             */
+            function showNextSlide() {
+                if (currentSlide < totalSlides) {
+                    showSlide(currentSlide + 1);
+                }
+            }
+
+            /**
+             * Shows the previous slide
+             */
+            function showPrevSlide() {
+                if (currentSlide > 1) {
+                    showSlide(currentSlide - 1);
+                }
+            }
+
+            /**
+             * Main function to show a specific slide
+             * @param {number} slideNumber - The slide number to display (1-based)
+             */
+            function showSlide(slideNumber) {
+                if (slideNumber === currentSlide && document.querySelector('.slide.active')) {
+                    // Don't re-run if already on the correct slide
+                    return;
+                }
+                
+                const lastSlide = document.querySelector('.slide.active');
+                if(lastSlide) {
+                    lastSlide.classList.remove('active');
+                    // Add exiting class for transition
+                    lastSlide.classList.add('exiting'); 
+                }
+
+                const newSlide = document.getElementById(`slide-${slideNumber}`);
+                if(newSlide) {
+                    newSlide.classList.remove('exiting');
+                    newSlide.classList.add('active');
+                }
+
+                currentSlide = slideNumber;
+                updateUI();
+            }
+
+            /**
+             * Updates all UI elements based on the current slide
+             */
+            function updateUI() {
+                // Update buttons
+                prevBtn.disabled = (currentSlide === 1);
+                nextBtn.disabled = (currentSlide === totalSlides);
+
+                // Update progress bar
+                let progressPercent = ((currentSlide - 1) / (totalSlides - 1)) * 100;
+                // On slide 1, show a little progress
+                if (currentSlide === 1) {
+                    progressPercent = 10;
+                } else if (currentSlide === totalSlides) {
+                    progressPercent = 100;
+                }
+                progressBar.style.width = `${progressPercent}%`;
+
+                // Update dots
+                dots.forEach((dot, index) => {
+                    if (index + 1 === currentSlide) {
+                        dot.classList.add('active');
+                    } else {
+                        dot.classList.remove('active');
+                    }
+                });
+            }
+
+            // --- INITIALIZATION ---
+            init();
+        });
+    </script>
+</body>
+</html>
+
